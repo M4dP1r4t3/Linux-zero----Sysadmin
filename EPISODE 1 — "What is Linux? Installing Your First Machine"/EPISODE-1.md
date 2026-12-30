@@ -89,7 +89,7 @@ Linux Distributions
 
 ## Complete Linux system architecture
 
-![Linux system architecture](images/linux-architecture.svg)
+![Linux system architecture](images/linux-architecture.png)
 
 ### Hardware
 
@@ -135,7 +135,7 @@ One of the most important concepts in Linux architecture:
 
 This separation improves **security, stability, and resource management**.
 
-![How reading a file crosses from user space to kernel space](images/user-vs-kernel-space.svg)
+![How reading a file crosses from user space to kernel space](images/user-vs-kernel-space.png)
 
 ## System Calls
 

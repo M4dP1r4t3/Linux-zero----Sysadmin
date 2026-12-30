@@ -89,9 +89,7 @@ Linux Distributions
 
 ## Complete Linux system architecture
 
-> 💡 Add your architecture diagram here: save it as `images/linux-architecture.png` in this folder and uncomment the line below.
-
- ![Linux system architecture](images/linux-architecture.png)
+![Linux system architecture](images/linux-architecture.svg)
 
 ### Hardware
 
@@ -103,7 +101,7 @@ The kernel is the core component of an operating system. It acts as the bridge b
 
 ### Shell
 
-A shell is a command-line interpreter that acts as an interface between the user and the operating system. The shell surrounds the kernel from the user's perspective by providing an interface to interact with the system.
+A shell is a command-line interpreter that acts as an interface between the user and the operating system. The shell is an ordinary user-space program: it reads your commands and starts programs by asking the kernel through system calls. Applications don't need to go through a shell to reach the kernel.
 
 **Shell vs Terminal**
 
@@ -137,9 +135,7 @@ One of the most important concepts in Linux architecture:
 
 This separation improves **security, stability, and resource management**.
 
-> 💡 Add your diagram: save as `images/user-vs-kernel-space.png` in this folder and uncomment below.
-
-![User space vs kernel space](images/user-vs-kernel-space.png)
+![How reading a file crosses from user space to kernel space](images/user-vs-kernel-space.svg)
 
 ## System Calls
 
@@ -164,20 +160,25 @@ System libraries are collections of pre-written code that provide reusable funct
 ## What Happens When Linux Boots?
 
 1. **BIOS / UEFI** — Initializes hardware and finds a bootable device.
-2. **Bootloader (GRUB)** — Loads the Linux kernel.
+2. **Bootloader (GRUB)** — Loads the Linux kernel and the initramfs.
 3. **Linux Kernel** — Initializes hardware and essential system components.
-4. **Init System (systemd)** — Starts services and brings the system to its configured state.
-5. **Login Screen / Terminal** — The user can now log in and use the system.
+4. **initramfs** — A temporary filesystem in RAM with the tools and drivers needed to mount your real root filesystem.
+5. **Init System (systemd)** — Starts services and brings the system to its configured state.
+6. **Login Screen / Terminal** — The user can now log in and use the system.
 
 ---
 
 ## Install Demo — VirtualBox + Ubuntu on Windows
 
+### Before you start — check virtualization
+
+On Windows, open **Task Manager → Performance → CPU** and look for **Virtualization: Enabled**. If it says Disabled, turn on **Intel VT-x** or **AMD-V (SVM)** in your BIOS/UEFI settings.
+
 ### Part 1 — Download the required software
 
 **1. Oracle VirtualBox** → [Download for Windows hosts](https://www.virtualbox.org/wiki/Downloads)
 
-**2. Ubuntu 24.04 LTS Desktop** → [Download the 64-bit ISO](https://ubuntu.com/download/desktop)
+**2. Ubuntu 26.04 LTS Desktop** → [Download the 64-bit ISO](https://ubuntu.com/download/desktop)
 
 ### Part 2 — Install VirtualBox on Windows
 
@@ -187,13 +188,13 @@ System libraries are collections of pre-written code that provide reusable funct
 4. Approve driver installation prompts
 5. Finish; restart Windows if requested
 
-> You don't need the Extension Pack for a basic Ubuntu VM. Install it later only if you need USB 2.0/3.0 support.
+> You don't need the Extension Pack for a basic Ubuntu VM. USB 2.0/3.0 controllers are built in since VirtualBox 7.0.
 
 ### Part 3 — Create the Ubuntu virtual machine
 
 Open VirtualBox → **New**:
 
-**VM Name:** Ubuntu 24.04 LTS  |  **Type:** Linux  |  **Version:** Ubuntu (64-bit)
+**VM Name:** Ubuntu 26.04 LTS  |  **Type:** Linux  |  **Version:** Ubuntu (64-bit)
 
 | Hardware | Recommended |
 | -------- | ----------- |
@@ -210,7 +211,7 @@ Open VirtualBox → **New**:
 | Disk size | 50 GB |
 | EFI | Enabled |
 
-> These are practical settings for a desktop VM, not mandatory minimums.
+> Ubuntu 26.04 asks for 6 GB of RAM. On an 8 GB PC, try 4 GB (expect it to be slower) or use a lighter flavour such as Lubuntu. Give the VM no more than half your CPU cores.
 
 ### Part 4 — Configure VM settings before booting
 
@@ -222,7 +223,7 @@ Select the VM → **Settings**:
 - **Storage:** Select the optical drive → attach your Ubuntu ISO
 - **Network:** Adapter 1 enabled; Attached to: NAT
 
-Click OK, then start the VM and install Ubuntu.
+Click OK, then start the VM and install Ubuntu. If the screen is black or glitchy, turn off 3D Acceleration.
 
 ---
 
@@ -234,7 +235,7 @@ Click OK, then start the VM and install Ubuntu.
 ```bash
 # Step 1: Update and install packages
 sudo pacman -Syu
-sudo pacman -S --needed   qemu-desktop libvirt virt-manager virt-viewer   dnsmasq iptables-nft edk2-ovmf vde2 bridge-utils
+sudo pacman -S --needed   qemu-desktop libvirt virt-manager virt-viewer   dnsmasq iptables edk2-ovmf
 
 # Step 2: Enable modular libvirt daemons (clean setup)
 sudo systemctl disable --now libvirtd.service
@@ -242,7 +243,7 @@ sudo systemctl enable --now   virtqemud.socket   virtnetworkd.socket   virtstora
 
 # Step 3: Start the default NAT network
 sudo virsh net-autostart default
-sudo virsh net-start default
+sudo virsh net-start default   # "already active" is fine
 
 # Step 4: Add your user to the groups
 sudo usermod -aG libvirt,kvm $USER
@@ -260,7 +261,7 @@ sudo reboot
 sudo apt update && sudo apt upgrade -y
 
 # Step 2: Install everything
-sudo apt install -y   qemu-kvm qemu-utils libvirt-daemon-system libvirt-clients   virt-manager virt-viewer dnsmasq-base bridge-utils ovmf cpu-checker
+sudo apt install -y   qemu-system-x86 qemu-utils libvirt-daemon-system libvirt-clients   virt-manager virt-viewer dnsmasq-base bridge-utils ovmf cpu-checker
 
 # Step 3: Check hardware virtualization
 kvm-ok
@@ -273,7 +274,7 @@ sudo usermod -aG libvirt,kvm $USER
 
 # Step 6: Enable default virtual networking
 sudo virsh net-autostart default
-sudo virsh net-start default
+sudo virsh net-start default   # "already active" is fine
 
 # Step 7: Reboot
 sudo reboot
@@ -300,7 +301,7 @@ sudo usermod -aG libvirt,kvm $USER
 
 # Step 5: Start default NAT networking
 sudo virsh net-autostart default
-sudo virsh net-start default
+sudo virsh net-start default   # "already active" is fine
 
 # Step 6: Reboot
 sudo reboot
@@ -324,4 +325,4 @@ echo "I am $(whoami) and I run $(uname -s)"
 
 **Terminal Survival: The 15 Commands You'll Use Every Day**
 
-Subscribe so you don't miss Episode 2 → *(playlist link in the description)*
+Subscribe so you don't miss Episode 2.

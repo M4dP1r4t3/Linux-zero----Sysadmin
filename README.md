@@ -8,7 +8,7 @@
 
 | # | Episode | Topic | Notes |
 |---|---------|-------|-------|
-| 1 | What is Linux? Installing Your First Machine | Kernel, distros, architecture, boot process, VM install | [View notes](episode-1/EPISODE-1.md) |
+| 1 | What is Linux? Installing Your First Machine | Kernel, distros, architecture, boot process, VM install | [View notes](EPISODE-1-1/EPISODE-1.md) |
 | 2 | Terminal Survival: The 15 Commands You'll Use Every Day | Coming soon | — |
 
 ## How to use this repo

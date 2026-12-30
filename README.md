@@ -2,7 +2,7 @@
 
 > Your journey from black-screen fear to server admin starts here.
 
-**Episode playlist** → [YouTube playlist link]
+**Episode playlist** → [https://www.youtube.com/playlist?list=PLWC44m-X-G0k]
 
 ## Episodes
 

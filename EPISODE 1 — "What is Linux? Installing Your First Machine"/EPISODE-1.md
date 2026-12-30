@@ -91,7 +91,7 @@ Linux Distributions
 
 > 💡 Add your architecture diagram here: save it as `images/linux-architecture.png` in this folder and uncomment the line below.
 
-<!-- ![Linux system architecture](images/linux-architecture.png) -->
+ [Linux system architecture](images/linux-architecture.png)
 
 ### Hardware
 
@@ -139,7 +139,7 @@ This separation improves **security, stability, and resource management**.
 
 > 💡 Add your diagram: save as `images/user-vs-kernel-space.png` in this folder and uncomment below.
 
-<!-- ![User space vs kernel space](images/user-vs-kernel-space.png) -->
+[User space vs kernel space](images/user-vs-kernel-space.png)
 
 ## System Calls
 

@@ -322,4 +322,4 @@ echo "I am $(whoami) and I run $(uname -s)"
 3. Screenshot it → drop it in the comments ✅
 
 
-Subscribe so you don't miss Episode 2.
+# Subscribe so you don't miss Episode 2.

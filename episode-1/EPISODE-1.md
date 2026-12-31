@@ -321,8 +321,5 @@ echo "I am $(whoami) and I run $(uname -s)"
 
 3. Screenshot it → drop it in the comments ✅
 
-## NEXT EPISODE
-
-**Terminal Survival: The 15 Commands You'll Use Every Day**
 
 Subscribe so you don't miss Episode 2.

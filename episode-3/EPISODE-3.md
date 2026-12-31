@@ -1,4 +1,4 @@
-
+# Episode 2 - Linux Filesystem Explained
 
 > [!abstract] Episode objective  
 > Learn how to interact with Linux using the terminal. By the end of this episode, you should be comfortable navigating directories, creating files, moving data, reading files, using help resources and understanding basic terminal commands.

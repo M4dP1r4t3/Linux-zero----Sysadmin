@@ -1,3 +1,4 @@
+# Episode 2 - Linux Filesystem Explained
 
 # 🐧 Understanding the Linux Filesystem
 

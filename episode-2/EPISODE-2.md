@@ -1081,6 +1081,6 @@ This is how you should start thinking as a Linux administrator.
 
 You need to know where information is
 
-# Subscribe so you don't miss Episode 4 →
+# Subscribe so you don't miss Episode 3 →
 
 # Series playlist in the description .
